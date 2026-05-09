@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DuckTrainer — Born a duck, became a gorilla</title>
+<meta name="description" content="DuckTrainer: AI-powered fitness coach. Generate personalized workouts and track your schedule." />
+<link rel="icon" href="logo.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- AUTH OVERLAY -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-box">
+      <img src="logo.png" alt="DuckTrainer logo" class="login-logo-img" />
+      <h1>DuckTrainer</h1>
+      <p class="slogan">Born a duck, became a gorilla</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Log in</button>
+        <button class="auth-tab" data-tab="signup">Sign up</button>
+      </div>
+
+      <!-- LOGIN -->
+      <form id="loginForm" class="auth-form active">
+        <input type="text" id="loginIdentifier" placeholder="Username or email" autocomplete="username" />
+        <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" />
+        <button type="submit" class="btn-primary">Enter the gym</button>
+        <p class="auth-msg" id="loginMsg"></p>
+      </form>
+
+      <!-- SIGNUP -->
+      <form id="signupForm" class="auth-form">
+        <input type="text" id="signupUser" placeholder="Username" autocomplete="username" />
+        <input type="email" id="signupEmail" placeholder="Email" autocomplete="email" />
+        <input type="password" id="signupPassword" placeholder="Password (min 6 chars)" autocomplete="new-password" />
+        <button type="submit" class="btn-primary">Create account</button>
+        <p class="auth-msg" id="signupMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MOBILE HAMBURGER -->
+  <button id="hamburger" class="hamburger" aria-label="Menu">☰</button>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <img src="logo.png" alt="DuckTrainer" class="brand-logo-img" />
+      <div>
+        <h2>DuckTrainer</h2>
+        <small>Born a duck, became a gorilla</small>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-link active" data-page="home">Home</a>
+      <a href="#" class="nav-link" data-page="workout">Workout</a>
+      <a href="#" class="nav-link" data-page="schedule">My Schedule</a>
+      <a href="#" class="nav-link" data-page="about">About Us</a>
+      <a href="#" class="nav-link" data-page="contact">Contact Us</a>
+    </nav>
+    <div class="user-box">
+      <span id="userLabel">Guest</span>
+      <button id="logoutBtn" class="btn-ghost">Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- HOME -->
+    <section class="page active" id="page-home">
+      <header class="hero">
+        <h1 class="title">Duck<span>Trainer</span></h1>
+        <p class="slogan-big">Born a duck, became a gorilla</p>
+        <div class="level-buttons">
+          <button class="btn-level" data-level="expert">Expert</button>
+          <button class="btn-level" data-level="beginner">Beginner</button>
+        </div>
+        <p id="levelChosen" class="level-chosen"></p>
+      </header>
+      <div class="cards-row">
+        <div class="info-card">
+          <img src="icon-workout.png" alt="" class="info-icon" />
+          <h3>AI Workouts</h3>
+          <p>Generate a custom workout plan in seconds.</p>
+        </div>
+        <div class="info-card">
+          <img src="icon-coach.png" alt="" class="info-icon" />
+          <h3>Duck Coach</h3>
+          <p>Chat with our motivational duck AI.</p>
+        </div>
+        <div class="info-card">
+          <img src="icon-schedule.png" alt="" class="info-icon" />
+          <h3>Your Schedule</h3>
+          <p>Save and track your training week.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKOUT -->
+    <section class="page" id="page-workout">
+      <h1 class="page-title">Generate your workout</h1>
+      <div class="workout-grid">
+        <div class="duck-mascot">
+          <img src="logo.png" alt="DuckTrainer mascot" class="duck-mascot-img" />
+          <p>Tell me your goals and I'll build the plan.</p>
+        </div>
+        <div class="workout-form">
+          <label>Your fitness goals</label>
+          <textarea id="goalsInput" placeholder="Write your fitness goals... e.g. build chest strength, lose weight, more cardio"></textarea>
+          <div class="form-row">
+            <div>
+              <label>Level</label>
+              <select id="levelSelect">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="expert">Expert</option>
+              </select>
+            </div>
+            <div>
+              <label>Duration (min)</label>
+              <input type="number" id="durationInput" value="45" min="15" max="120" />
+            </div>
+          </div>
+          <label>Categories</label>
+          <div class="chips" id="categoryChips">
+            <label class="chip"><input type="checkbox" value="chest" checked /> Chest</label>
+            <label class="chip"><input type="checkbox" value="legs" checked /> Legs</label>
+            <label class="chip"><input type="checkbox" value="back" /> Back</label>
+            <label class="chip"><input type="checkbox" value="arms" /> Arms</label>
+            <label class="chip"><input type="checkbox" value="core" checked /> Core</label>
+            <label class="chip"><input type="checkbox" value="cardio" /> Cardio</label>
+          </div>
+          <button id="generateBtn" class="btn-primary">Generate Workout</button>
+        </div>
+      </div>
+
+      <div id="workoutResult" class="workout-result"></div>
+
+      <!-- CHAT -->
+      <div class="chat-box">
+        <h2><img src="logo.png" alt="" class="inline-logo" /> Chat with DuckTrainer AI</h2>
+        <div id="chatMessages" class="chat-messages"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Ask the duck anything..." />
+          <button class="btn-primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="page" id="page-schedule">
+      <h1 class="page-title">My Schedule</h1>
+      <p class="muted">Your saved workouts and personal plan (per user).</p>
+
+      <div class="schedule-grid">
+        <div class="schedule-form">
+          <h3>Add workout day</h3>
+          <label>Day</label>
+          <select id="dayInput">
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+            <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+          </select>
+          <label>Workout type</label>
+          <input id="typeInput" type="text" placeholder="e.g. Push day" />
+          <label>Notes</label>
+          <textarea id="notesInput" placeholder="Notes..."></textarea>
+          <button id="addScheduleBtn" class="btn-primary">Add</button>
+        </div>
+        <div>
+          <h3>Saved workouts</h3>
+          <div id="savedWorkouts" class="saved-list"></div>
+          <h3 style="margin-top:2rem">Weekly plan</h3>
+          <div id="scheduleList" class="saved-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="page" id="page-about">
+      <h1 class="page-title">About Us</h1>
+      <div class="about-image-box">
+        <img src="about-us.jpeg" alt="DuckTrainer team" />
+      </div>
+      <h2 class="section-title">Our team</h2>
+      <div class="team-grid">
+        <div class="team-card"><div class="avatar">S</div><h3>Salvatore</h3></div>
+        <div class="team-card"><div class="avatar">D</div><h3>Dorotea</h3></div>
+        <div class="team-card"><div class="avatar">V</div><h3>Viviana</h3></div>
+        <div class="team-card"><div class="avatar">E</div><h3>Emy</h3></div>
+      </div>
+      <h2 class="section-title">Our motivation</h2>
+      <p class="lead">We loved the idea of turning a simple duck into a motivational gorilla of fitness.</p>
+      <h2 class="section-title">Contacts</h2>
+      <ul class="contact-list">
+        <li>📧 ducktrainerteam@gmail.com</li>
+        <li>📸 @ducktrainergym</li>
+        <li>📞 +39 333 1234567</li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="page" id="page-contact">
+      <h1 class="page-title">Contact Us</h1>
+      <form id="contactForm" class="contact-form">
+        <label>Name</label>
+        <input type="text" id="cName" required />
+        <label>Email</label>
+        <input type="email" id="cEmail" required />
+        <label>Message</label>
+        <textarea id="cMsg" required></textarea>
+        <button class="btn-primary" type="submit">Send message</button>
+        <p id="contactSuccess" class="success-msg"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- EXERCISE MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
